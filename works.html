@@ -425,8 +425,8 @@
         Automation (EDA) Development</h2>
     <p>
         As an NM AMP Undergraduate Research Scholar working under Dr. Mario Renteria-Pinon, I
-        stood up a complete open-source EDA workstation for RRAM and SRAM circuit design,
-        simulation, layout, and verification, then tested whether that flow can replace
+        stood up a complete open-source EDA workstation for circuit design, simulation,
+        layout, and verification, then tested whether that flow can replace
         commercial tools for ECE coursework and undergraduate research.
     </p>
     <p>
@@ -435,8 +435,9 @@
         Hat Enterprise Linux 9.7. On that machine I installed xschem, ngspice, Magic, KLayout,
         netgen, Yosys, Icarus Verilog, and GTKWave, along with the SkyWater sky130A PDK and
         the Caravel user-project harness.
-        Bit cells, sense amplifiers, and decoder-driven arrays were then captured and
-        simulated end to end and compared against their Cadence Virtuoso equivalents.
+        To test the flow, I ran existing example designs (SRAM bit cells, sense amplifiers,
+        and decoder-driven arrays) through it end to end and compared the results against
+        the same designs in Cadence Virtuoso.
     </p>
     <p>
         The open-source stack covers the full loop used in NMSU's analog and mixed-signal
@@ -882,8 +883,8 @@
             { src: 'images/URS/image1.png', bg: '#fff', alt: 'Workstation bill of materials, with the entire cost in one-time hardware and no software licensing.', caption: 'Workstation bill of materials. The entire cost is one-time hardware; the open-source EDA software contributes $0 in licensing.' },
             { src: 'images/URS/image3.png', alt: 'A chip layout opened in Cadence Virtuoso.', caption: 'A chip layout opened in Cadence Virtuoso, the commercial tool.' },
             { src: 'images/URS/image4.png', alt: 'The same class of layout opened in KLayout.', caption: 'The same class of layout opened in KLayout, the open-source replacement, showing parity between the two flows.' },
-            { src: 'images/URS/image5.png', alt: 'Decoder-driven 6T memory array drawn in xschem.', caption: 'Decoder-driven 6T memory array, captured and simulated in xschem on the sky130A PDK.' },
-            { src: 'images/URS/image6.png', alt: 'Sense amplifier drawn in xschem.', caption: 'Sense amplifier for the array read path, drawn and simulated in xschem alongside the bit cells.' }
+            { src: 'images/URS/image5.png', alt: 'Example decoder-driven 6T memory array in xschem.', caption: 'Example decoder-driven 6T memory array, simulated in xschem on the sky130A PDK to test the flow against Cadence.' },
+            { src: 'images/URS/image6.png', alt: 'Example sense amplifier in xschem.', caption: 'Example sense amplifier for the array read path, simulated in xschem as part of the same comparison.' }
         ], 3);
 
         // Dencor install photos
