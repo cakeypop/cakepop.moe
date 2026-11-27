@@ -257,6 +257,178 @@
     [id] {
         scroll-margin-top: 12px;
     }
+
+    /* Glide to in-page targets, unless the visitor has asked for less motion. */
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
+    /* Section rail: pinned in the left gutter, only on screens wide enough to
+       have room beside the 1280px column so it never covers content. It stays
+       hidden until the "Jump to" list has scrolled away (so the two never show
+       at once) and sits slightly faded until hovered. */
+    .section-rail {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: calc(50% - 640px - 176px);
+        width: 156px;
+        transform: translateY(-50%);
+        z-index: 90;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s;
+    }
+
+    @media (min-width: 1680px) {
+        .section-rail {
+            display: block;
+        }
+    }
+
+    .section-rail.is-visible {
+        opacity: 0.75;
+        visibility: visible;
+    }
+
+    .section-rail.is-visible:hover,
+    .section-rail.is-visible:focus-within {
+        opacity: 1;
+    }
+
+    .section-rail ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-left: 2px solid #566777;
+    }
+
+    .section-rail a {
+        display: block;
+        margin-left: -2px;
+        padding: 5px 10px;
+        border-left: 2px solid transparent;
+        border-radius: 0 3px 3px 0;
+        color: #2a3744;
+        font-size: 0.9em;
+        line-height: 1.3;
+        text-decoration: none;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .section-rail a:hover,
+    .section-rail a:focus-visible {
+        color: #000;
+        border-left-color: #2a3744;
+    }
+
+    .section-rail a.is-active {
+        color: #fff;
+        background: #566777;
+        border-left-color: #2a3744;
+    }
+
+    /* Floating controls, bottom right: back to top everywhere, plus a
+       Sections menu on screens too narrow for the rail. */
+    .page-fab {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    }
+
+    .page-fab.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .page-fab__btn {
+        font: inherit;
+        font-size: 0.9em;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        color: #fff;
+        text-decoration: none;
+        background: rgba(86, 103, 119, 0.92);
+        border: 1px solid #44525f;
+        border-radius: 999px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+    }
+
+    .page-fab__btn:hover,
+    .page-fab__btn:focus-visible {
+        background: #44525f;
+    }
+
+    .page-fab__menu {
+        position: relative;
+    }
+
+    @media (min-width: 1680px) {
+        .page-fab__menu {
+            display: none;
+        }
+    }
+
+    .page-fab__panel {
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 8px);
+        min-width: 210px;
+        max-height: 60vh;
+        overflow-y: auto;
+        padding: 6px;
+        background: #566777;
+        border: 1px solid #44525f;
+        border-radius: 6px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .page-fab__panel[hidden] {
+        display: none;
+    }
+
+    .page-fab__panel ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .page-fab__panel a {
+        display: block;
+        padding: 7px 10px;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 4px;
+    }
+
+    .page-fab__panel a:hover,
+    .page-fab__panel a:focus-visible,
+    .page-fab__panel a.is-active {
+        background: #44525f;
+    }
+
+    .back-to-top-end {
+        margin: 8px 0 40px;
+        text-align: center;
+    }
+
+    .back-to-top-end a {
+        color: #2a3744;
+    }
 </style>
 
 <head>
@@ -266,8 +438,8 @@
 </head>
 
 <body style="background-color: #95a7b1;">
-<div class="page-wrap">
-    <h1 style="color:rgb(0, 0, 0);background-color: #566777;">Lucas Samaniego - Resume Media</h1>
+<div class="page-wrap" id="top">
+    <h1style="color:rgb(0, 0, 0);background-color: #566777;">Lucas Samaniego - Resume Media</h1>
     <hr>
     <p>Google Docs Resume <a
             href="https://docs.google.com/document/d/1PscZAtftNYfNi3xHErcwz5fz8cU_lHbwwfuhnruo1dQ/edit?usp=sharing"
@@ -276,15 +448,15 @@
     <nav class="toc">
         <h2 class="toc__title">Jump to</h2>
         <ul>
-            <li><a href="#auv">Autonomous Underwater Vehicle (AUV)</a></li>
-            <li><a href="#urs">Undergraduate Research Scholar (URS)</a></li>
-            <li><a href="#rubiks-cube">Rubik's Cube Simulation Project</a></li>
-            <li><a href="#music-box">Music Box</a></li>
-            <li><a href="#dencor">Dencor - Project Manager</a></li>
-            <li><a href="#cake-calamity">Scratch Self-Learning Exercise "Cake Calamity"</a></li>
-            <li><a href="#planet-labs">Planet Labs UHF Antenna work</a></li>
-            <li><a href="#3d-printing">3D Printing</a></li>
-            <li><a href="#other">Other</a></li>
+            <li><a href="#auv" data-short="AUV">Autonomous Underwater Vehicle (AUV)</a></li>
+            <li><a href="#urs" data-short="Research (URS)">Undergraduate Research Scholar (URS)</a></li>
+            <li><a href="#rubiks-cube" data-short="Simulated Rubik's Cube">Rubik's Cube Simulation Project</a></li>
+            <li><a href="#music-box" data-short="Music Box">Music Box</a></li>
+            <li><a href="#dencor" data-short="Dencor - Project Manager">Dencor - Project Manager</a></li>
+            <li><a href="#cake-calamity" data-short="Cake Calamity - Game Programming Project">Scratch Self-Learning Exercise "Cake Calamity"</a></li>
+            <li><a href="#planet-labs" data-short="Planet Labs">Planet Labs UHF Antenna work</a></li>
+            <li><a href="#3d-printing" data-short="3D Printing">3D Printing</a></li>
+            <li><a href="#other" data-short="Other">Other</a></li>
         </ul>
     </nav>
     <hr>
@@ -714,6 +886,23 @@
     <p>and Hawaiian Riptide "Rip" Cloud</p>
     <img src="src/works/img/rip_bat.jpg" alt="Hawaiian Riptide &quot;Rip&quot; Cloud, border collie" width="50%" height="50%">
     <hr>
+    <p class="back-to-top-end"><a href="#top">&#8593; Back to top</a></p>
+</div>
+
+<!-- Section navigation. Both lists are filled in from the "Jump to" links at
+     the top, so adding a section there adds it here too. -->
+<nav class="section-rail" id="section-rail" aria-label="Sections">
+    <ul></ul>
+</nav>
+<div class="page-fab" id="page-fab">
+    <div class="page-fab__menu">
+        <button type="button" class="page-fab__btn" id="page-fab-toggle" aria-expanded="false"
+            aria-controls="page-fab-panel">&#9776; Sections</button>
+        <nav class="page-fab__panel" id="page-fab-panel" aria-label="Sections" hidden>
+            <ul></ul>
+        </nav>
+    </div>
+    <a class="page-fab__btn" href="#top" aria-label="Back to top">&#8593; Top</a>
 </div>
 
 <script>
@@ -910,6 +1099,113 @@
             { src: 'src/works/img/20.PNG', alt: 'Energy monitoring UI', caption: 'more energy monitoring UI' },
             { src: 'src/works/img/21 - Residential System Diagram for Reference.png', alt: 'Residential system reference diagram', caption: 'Reference diagram for residential installs' }
         ], 3);
+    })();
+
+    // Section rail, Sections menu, and back-to-top button.
+    (function () {
+        var toc = document.querySelector('.toc');
+        var rail = document.getElementById('section-rail');
+        var fab = document.getElementById('page-fab');
+        var toggle = document.getElementById('page-fab-toggle');
+        var panel = document.getElementById('page-fab-panel');
+        if (!toc || !rail || !fab) return;
+
+        // Build both lists from the "Jump to" links, using the short labels.
+        var entries = [];
+        var tocLinks = toc.querySelectorAll('a[href^="#"]');
+        for (var i = 0; i < tocLinks.length; i++) {
+            var id = tocLinks[i].getAttribute('href').slice(1);
+            var target = document.getElementById(id);
+            if (!target) continue;
+            var label = tocLinks[i].getAttribute('data-short') || tocLinks[i].textContent;
+            entries.push({ id: id, target: target, links: [] });
+            [rail, panel].forEach(function (container) {
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.href = '#' + id;
+                a.textContent = label;
+                li.appendChild(a);
+                container.querySelector('ul').appendChild(li);
+                entries[entries.length - 1].links.push(a);
+            });
+        }
+
+        function closePanel() {
+            panel.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        toggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = panel.hidden;
+            panel.hidden = !open;
+            toggle.setAttribute('aria-expanded', String(open));
+        });
+        panel.addEventListener('click', function (e) {
+            if (e.target.closest('a')) closePanel();
+        });
+        document.addEventListener('click', function (e) {
+            if (!panel.hidden && !e.target.closest('.page-fab__menu')) closePanel();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !panel.hidden) {
+                closePanel();
+                toggle.focus();
+            }
+        });
+
+        // Show the controls only once the "Jump to" list is above the
+        // viewport, so they never duplicate it on screen.
+        function setVisible(visible) {
+            rail.classList.toggle('is-visible', visible);
+            fab.classList.toggle('is-visible', visible);
+            if (!visible) closePanel();
+        }
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (records) {
+                var r = records[0];
+                setVisible(!r.isIntersecting && r.boundingClientRect.top < 0);
+            }).observe(toc);
+        } else {
+            setVisible(true);
+        }
+
+        // Highlight the section currently being read: the last heading that
+        // has passed 30% of the way down the viewport, or the final section
+        // once the page is scrolled to the bottom.
+        var active = null;
+        function updateActive() {
+            var current = null;
+            var line = window.innerHeight * 0.3;
+            for (var i = 0; i < entries.length; i++) {
+                if (entries[i].target.getBoundingClientRect().top <= line) current = entries[i];
+            }
+            var doc = document.documentElement;
+            if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2 && entries.length) {
+                current = entries[entries.length - 1];
+            }
+            if (current === active) return;
+            if (active) active.links.forEach(function (a) {
+                a.classList.remove('is-active');
+                a.removeAttribute('aria-current');
+            });
+            if (current) current.links.forEach(function (a) {
+                a.classList.add('is-active');
+                a.setAttribute('aria-current', 'true');
+            });
+            active = current;
+        }
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(function () {
+                ticking = false;
+                updateActive();
+            });
+        }, { passive: true });
+        window.addEventListener('resize', updateActive);
+        updateActive();
     })();
 </script>
 </body>
